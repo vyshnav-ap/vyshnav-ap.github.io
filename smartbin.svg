@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 316" fill="none" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+<radialGradient id="bg"><stop stop-color="#41e2ad" stop-opacity=".26"/><stop offset="1" stop-color="#41e2ad" stop-opacity="0"/></radialGradient>
+<linearGradient id="shine" x2="1" y2=".67"><stop stop-color="#41e2ad" stop-opacity=".6"/><stop offset=".48" stop-color="#41e2ad" stop-opacity=".04"/><stop offset="1" stop-color="#41e2ad" stop-opacity=".25"/></linearGradient>
+<linearGradient id="beam" x2="0" y2="1"><stop stop-color="#41e2ad"/><stop offset="1" stop-color="#41e2ad" stop-opacity="0"/></linearGradient>
+<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#41e2ad" fill-opacity=".28"/></pattern>
+</defs><path fill="#0a1324" d="M0 0H600V316H0Z"/><path fill="#41e2ad" opacity=".059" d="M0 0H600V316H0Z"/><rect width="600" height="316" fill="url(#dots)"/><ellipse cx="300" cy="172" rx="325" ry="242" fill="url(#bg)"/>
+<g stroke="#41e2ad" stroke-width="1.6">
+<g opacity=".38"><path d="M130 53v208M125 53h350" stroke-width=".65"/><path d="M159 53v208M125 70h350" stroke-width=".65"/><path d="M188 53v208M125 87h350" stroke-width=".65"/><path d="M217 53v208M125 104h350" stroke-width=".65"/><path d="M246 53v208M125 121h350" stroke-width=".65"/><path d="M275 53v208M125 138h350" stroke-width=".65"/><path d="M304 53v208M125 155h350" stroke-width=".65"/><path d="M333 53v208M125 172h350" stroke-width=".65"/><path d="M362 53v208M125 189h350" stroke-width=".65"/><path d="M391 53v208M125 206h350" stroke-width=".65"/><path d="M420 53v208M125 223h350" stroke-width=".65"/><path d="M449 53v208M125 240h350" stroke-width=".65"/><path d="M478 53v208M125 257h350" stroke-width=".65"/></g>
+<path d="M174 90V51H220M380 51h46v39m0 136v40h-46m-160 0h-46v-40" stroke-width="4"/>
+<g transform="rotate(22 300 158)">
+<path d="M278 73v18c-3 18-24 17-24 44v106c0 26 92 26 92 0V135c0-27-21-26-24-44V73Z" fill="url(#shine)" stroke-width="2.8"/>
+<rect x="274" y="50" width="52" height="24" rx="4" fill="url(#shine)"/><path d="M279 56v12"/><path d="M285 56v12"/><path d="M291 56v12"/><path d="M297 56v12"/><path d="M303 56v12"/><path d="M309 56v12"/><path d="M315 56v12"/><path d="M321 56v12"/>
+<path d="M254 131q46 11 92 0M254 203q46 11 92 0"/><path d="M254 141q46 11 92 0M254 213q46 11 92 0"/><path d="M254 151q46 11 92 0M254 223q46 11 92 0"/><path d="M254 161q46 11 92 0M254 233q46 11 92 0"/>
+<path d="M289 94q-4 15-19 23M266 169v24" stroke-width="5" opacity=".5"/>
+</g><path d="M90 168H510" stroke-width="3"/><rect x="90" y="168" width="420" height="47" fill="url(#beam)" opacity=".3" stroke="none"/><path d="M200 168H400" stroke="white" stroke-width="2"/>
+</g></svg>
