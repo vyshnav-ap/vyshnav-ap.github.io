@@ -228,8 +228,24 @@ dialog .art{object-fit:contain;background:linear-gradient(100deg,#101e36,#0d1728
 #partInfo p{margin:6px auto 10px;font-size:1rem;line-height:1.5;max-width:390px}
 #partInfo button{color:#82afff;border-bottom:1px solid #4770a2;font-size:.94rem}
 #partInfo button:hover{color:white}
-#motion{padding:8px 14px;font-size:.875rem;border:1px solid var(--line);border-radius:8px}
-#motion:hover{color:white;border-color:var(--blue)}
+/* Signal traces meet at the portfolio mark on the footer edge. */
+#contact{padding-bottom:94px}
+footer{position:relative}
+footer .wrap{padding-top:52px}
+.footer-circuit{
+ position:absolute;top:0;left:50%;transform:translate(-50%,-50%);
+ width:min(100%,1280px);height:84px;pointer-events:none;
+ mask-image:linear-gradient(90deg,transparent,#000 15% 85%,transparent);
+ stroke:#345e9e;stroke-width:1.4;stroke-linejoin:round
+}
+.footer-chip{filter:drop-shadow(0 0 12px #347dff77)}
+.footer-signals{display:none}
+@media(prefers-reduced-motion:no-preference){
+ .footer-signals{display:block;stroke:#85eaff;stroke-width:2.4;filter:drop-shadow(0 0 4px #239dff)}
+ .footer-signals use{stroke-dasharray:11 175;animation:footer-flow 2.8s linear infinite}
+ .footer-signals use:nth-child(even){stroke:#639eff;animation-direction:reverse;animation-delay:-.1s}
+}
+@keyframes footer-flow{to{stroke-dashoffset:-186}}
 .pointer-light{pointer-events:none;position:fixed;left:0;top:0;z-index:12;width:360px;height:360px;border-radius:50%;background:radial-gradient(#328eff1e,transparent 70%);will-change:transform;opacity:0;transition:opacity .28s}
 #trail{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:13}
 @media(hover:hover) and (pointer:fine){
@@ -249,9 +265,7 @@ dialog .art{object-fit:contain;background:linear-gradient(100deg,#101e36,#0d1728
 .visual{margin:0 -12.5% -6%}
 #partInfo{min-height:0}
 footer .wrap{font-size:.84rem;flex-wrap:wrap;gap:14px}
-#motion{padding:7px;font-size:.8rem}
 }
-@media(max-width:400px){footer .wrap{justify-content:center;gap:13px}footer span{width:100%;text-align:center}}
 @media(prefers-reduced-motion:reduce){
 .pulse,.lights,.pins button:after{animation:none}
 .visual .traces{display:none}
@@ -498,7 +512,38 @@ footer .wrap{font-size:.84rem;flex-wrap:wrap;gap:14px}
 <div class="contactsocial"><a href="tel:+971567235060">+971 56 723 5060</a><a href="https://www.linkedin.com/in/vyshnavap/">LinkedIn</a><a href="https://github.com/vyshnav-ap">GitHub</a></div>
 </div></section>
 </main>
-<footer><div class="wrap"><span>© 2026 Vyshnav A P</span><button id="motion" aria-label="Motion effects" aria-pressed="true">Motion on</button><a href="#home">Back to top</a></div></footer>
+<footer>
+<svg class="footer-circuit" viewBox="0 0 1280 84" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+ <defs>
+  <path id="footer-upper" d="M616 33H552L532 13H391L372 32H240L219 11H0"/>
+  <path id="footer-lower" d="M616 51H572L551 72H465L443 50H329L310 69H135L116 50H0"/>
+  <g id="footer-traces">
+   <use href="#footer-upper"/><use href="#footer-lower"/>
+   <path d="M616 42H0M519 23H399L389 33M549 61H475L465 51M325 21H247L228 2H121M278 59H143"/>
+   <g fill="#0c1a32" stroke="#528ce1">
+    <circle cx="519" cy="23" r="3"/><circle cx="389" cy="33" r="3"/>
+    <circle cx="549" cy="61" r="3"/><circle cx="465" cy="51" r="3"/>
+    <circle cx="325" cy="21" r="3"/><circle cx="278" cy="59" r="3"/>
+   </g>
+  </g>
+ </defs>
+ <use href="#footer-traces"/><use href="#footer-traces" transform="translate(1280 0) scale(-1 1)"/>
+ <g class="footer-signals">
+  <use href="#footer-upper"/><use href="#footer-lower"/>
+  <use href="#footer-upper" transform="translate(1280 0) scale(-1 1)"/>
+  <use href="#footer-lower" transform="translate(1280 0) scale(-1 1)"/>
+ </g>
+ <g class="footer-chip">
+  <rect x="616" y="18" width="48" height="48" rx="10" fill="#0a162e" stroke="#4e8dfc"/>
+  <rect x="620" y="22" width="40" height="40" rx="7" fill="#102447" stroke="#25467f"/>
+  <g transform="translate(625.3 28) scale(.7)" stroke="none">
+   <path d="M1 4h9l11 21L32 4h9L24 36h-6Z" fill="#427dff"/>
+   <path d="M15 4h12l-6 12Z" fill="#83bdff"/>
+  </g>
+ </g>
+</svg>
+<div class="wrap"><span>© 2026 Vyshnav A P</span><a href="#home">Back to top</a></div>
+</footer>
 <dialog aria-labelledby="projectTitle" id="detail"><button aria-label="Close project" id="close"><svg><use href="#plus"/></svg></button><div id="case"></div></dialog>
 <dialog id="viewer" aria-labelledby="viewer-title">
 <div class="viewer-body">
@@ -730,7 +775,6 @@ selectPin(0)
 // Fade the trail out completely when the mouse stops. Touch screens need no hover emulation.
 const root=document.documentElement
 const reduce=matchMedia('(prefers-reduced-motion: reduce)')
-const motion=$('#motion')
 const photo=$('.portrait')
 const trail=document.createElement('canvas')
 trail.id='trail'
@@ -834,23 +878,12 @@ function follow(e){
  }
  updatePortrait()
 }
-function setMotion(value){
- enabled=value
- root.classList.toggle('motion-off',!value)
- motion.textContent=value?'Motion on':'Motion off'
- motion.setAttribute('aria-pressed',String(value))
- if(!value)stopTrail()
+function syncMotion(){
+ enabled=!reduce.matches
+ root.classList.toggle('motion-off',!enabled)
+ if(!enabled)stopTrail()
 }
-function defaultMotion(){
- let off=false
- try{off=localStorage.getItem('portfolio-motion')==='off'}catch{}
- setMotion(!reduce.matches&&!off)
-}
-motion.onclick=()=>{
- setMotion(!enabled)
- try{localStorage.setItem('portfolio-motion',enabled?'on':'off')}catch{}
-}
-reduce.addEventListener('change',defaultMotion)
+reduce.addEventListener('change',syncMotion)
 window.addEventListener('resize',sizeTrail)
 window.addEventListener('scroll',()=>{rect=null;updatePortrait()},{passive:true})
 document.addEventListener('pointermove',follow,{passive:true})
@@ -858,7 +891,7 @@ document.documentElement.addEventListener('pointerleave',stopTrail)
 window.addEventListener('blur',stopTrail)
 document.querySelectorAll('dialog').forEach(d=>d.addEventListener('focusin',stopTrail))
 sizeTrail()
-defaultMotion()
+syncMotion()
 
 ;
 (() => {
